@@ -16,10 +16,12 @@ Then your internal sites show secure connections in all modern browsers.
 * Settings Page: Configure certificate defaults and other settings.
 
 ## Getting Started
-Using Docker
+* Using Docker
 To use HomeLab Cert Manager, just download and install the Docker image from the GitHub repository:
 
-Building Locally
+`git clone https://github.com/cbrosius/homelab_cert_manager.git`
+
+* Building Locally
 As an alternative, you can clone the repository and compile the project by yourself locally:
 
 ## Usage
