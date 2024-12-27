@@ -9,11 +9,11 @@ These certificates can then be used to configure SSL for or replace the self-sig
 Then your internal sites show secure connections in all modern browsers.
 
 ## Features
-Internal Certificate Management: Generate and manage internal SSL/TLS certificates.
-Ease of Use: Simple configuration and operation.
-Dark/Light Mode: Toggle between dark and light themes.
-Search/Filter: Easily search and filter certificates in the table.
-Settings Page: Configure certificate defaults and other settings.
+* Internal Certificate Management: Generate and manage internal SSL/TLS certificates.
+* Ease of Use: Simple configuration and operation.
+* Dark/Light Mode: Toggle between dark and light themes.
+* Search/Filter: Easily search and filter certificates in the table.
+* Settings Page: Configure certificate defaults and other settings.
 
 ## Getting Started
 Using Docker
