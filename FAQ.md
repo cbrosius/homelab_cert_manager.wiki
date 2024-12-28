@@ -1,4 +1,4 @@
-## FAQ
+
 How do I change the default password?
 To change the default password, go to the Settings page and use the "Change Password" form. Enter your old password, new password, and confirm the new password. Click "Change Password" to save the new password.
 
