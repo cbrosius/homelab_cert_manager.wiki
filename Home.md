@@ -19,7 +19,7 @@ Then your internal sites show secure connections in all modern browsers.
 * Using Docker
 To use HomeLab Cert Manager, just download and install the Docker image from the GitHub repository:
 
-   `docker pull ghcr.io/cbrosius/homelab_cert_manager/homelab_cert_manager:latest@sha256:73fc51933764bf1677c8b1555c6c86f66ac2f90dc27a334eb29ecc334e3eb8a0`
+   `docker pull ghcr.io/cbrosius/homelab_cert_manager/homelab_cert_manager:latest`
 
 * Building Locally
 As an alternative, you can clone the repository and compile the project by yourself locally:
