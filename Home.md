@@ -23,4 +23,5 @@ To use HomeLab Cert Manager, just download and install the Docker image from the
 
 * Building Locally
 As an alternative, you can clone the repository and compile the project by yourself locally:
-`git clone https://github.com/cbrosius/homelab_cert_manager.git`
+
+   `git clone https://github.com/cbrosius/homelab_cert_manager.git`
