@@ -18,11 +18,14 @@ Then your internal sites show secure connections in all modern browsers.
 ## Getting Started
 * Using Docker
 To use HomeLab Cert Manager, just download and install the Docker image from the GitHub repository:
-
-`git clone https://github.com/cbrosius/homelab_cert_manager.git`
+`docker create \`
+  `--name=homelab_cert_manager \`
+  `-e TZ `# Specify a timezone to use EG Europe/London.` \`
+  `-v /host/path/to/data:/data `# Where calibre-web stores the internal database and config.` \`
+  `-p 8443:8443/tcp `# Webui` \`
+  `--restart no \`
+  `ghcr.io/cbrosius/homelab_cert_manager/homelab_cert_manager:latest`
 
 * Building Locally
 As an alternative, you can clone the repository and compile the project by yourself locally:
-
-## Usage
-
+`git clone https://github.com/cbrosius/homelab_cert_manager.git`
