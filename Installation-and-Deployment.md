@@ -34,7 +34,7 @@ services:
     ports:
       - "8443:8443"
     volumes:
-      - ./data:/app/data
+      - data:/app/data
     environment:
       # Optional: Pre-configure OIDC Single Sign-On
       - OIDC_ENABLED=false
@@ -42,6 +42,8 @@ services:
       # - OIDC_CLIENT_ID=homelab-cert-manager
       # - OIDC_CLIENT_SECRET=your_oidc_client_secret
       # - OIDC_REDIRECT_URL=https://certs.homelab.local:8443/auth/oidc/callback
+volumes:
+  data:
 ```
 
 Start the service with:
