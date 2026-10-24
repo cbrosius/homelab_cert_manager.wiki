@@ -32,7 +32,7 @@ Follow your appliance's vendor guide to generate a CSR. Ensure you include all r
 
 ### Step 3: Provide the CSR
 You have two flexible options:
-- **File Upload:** Click **Choose File** and select your `.csr` or `.pem` file.
+- **File Upload:** Click **Choose File** (or drag and drop) to select your `.csr`, `.pem`, or `.txt` file.
 - **Paste Raw PEM:** Paste the full PEM block into the text area:
   ```text
   -----BEGIN CERTIFICATE REQUEST-----
@@ -41,11 +41,13 @@ You have two flexible options:
   -----END CERTIFICATE REQUEST-----
   ```
 
+![Sign CSR Modal Dialog](https://raw.githubusercontent.com/cbrosius/homelab_cert_manager/main/static/screenshots/09_sign_csr_modal_dark.png)
+
 ### Step 4: Specify Validity
-Set the validity duration in days (e.g., `365` for 1 year, or `730` for 2 years).
+Set the validity duration using the interactive range slider, number input, or quick presets (1, 2, 5, 10, or 30 Years).
 
 ### Step 5: Sign & Issue
-Click **Sign Certificate**.
+Click **Sign CSR**.
 
 HomeLab Cert Manager will:
 - Parse and validate the cryptographic signature of the CSR using Go's `crypto/x509` standard library.
@@ -63,8 +65,10 @@ HomeLab Cert Manager will:
 
 Once signed, the certificate appears in your dashboard table with a prominent **CSR** badge:
 
+![Dashboard with Issued Certificates and CSR Badge](https://raw.githubusercontent.com/cbrosius/homelab_cert_manager/main/static/screenshots/10_dashboard_with_certificates_dark.png)
+
 - **Download Certificate:** Download the signed `.pem` file or the full certificate bundle (leaf cert + Root CA).
-- **Protected Key Notice:** The "Download Key" and PKCS#12 export actions are cleanly disabled for CSR-issued certificates, preventing confusion since the private key was never submitted to or stored by HomeLab Cert Manager.
+- **Protected Key Notice:** The "Download Key" and PKCS#12 (`.pfx`) export actions are cleanly disabled for CSR-issued certificates, preventing confusion since the private key was never submitted to or stored by HomeLab Cert Manager.
 
 ---
 

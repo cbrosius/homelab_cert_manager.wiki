@@ -6,17 +6,94 @@ You only need to do this **once per client device**. After the Root CA is truste
 
 ---
 
-## 1. Creating the Root CA
+## 1. Initial Setup and Onboarding Walkthrough
 
-1. Log in to HomeLab Cert Manager (`https://<IP>:8443`).
-2. On the main dashboard, locate the **Root Certificate** card.
-3. Click **Create Root Certificate**.
-4. The system generates a cryptographically strong **4096-bit RSA** Root CA certificate with a 10-year validity period.
-5. Click **Download Certificate** to save `HomeLab_Root_CA.pem` (or `rootCA.crt`).
+When starting HomeLab Cert Manager for the first time, follow this initial onboarding flow to establish your Certificate Authority.
+
+### Step 1: Initial Login
+
+Navigate to `https://<server-ip>:8443/login` in your web browser. Log in using the default administrator credentials:
+- **Username:** `admin`
+- **Password:** `admin`
+
+![Initial Login Page](https://raw.githubusercontent.com/cbrosius/homelab_cert_manager/main/static/screenshots/01_initial_login_dark.png)
 
 ---
 
-## 2. Importing the Root CA into Client Operating Systems
+### Step 2: Mandatory First Password Change
+
+To ensure out-of-the-box security, HomeLab Cert Manager requires an immediate password change upon initial login. You cannot navigate the system or issue certificates until a strong administrator password is set:
+
+- **Current Password:** `admin`
+- **New Password:** Choose a strong password (minimum 8 characters with upper, lower, digits, and symbols recommended).
+
+![Mandatory Initial Password Change](https://raw.githubusercontent.com/cbrosius/homelab_cert_manager/main/static/screenshots/02_mandatory_password_change_dark.png)
+
+---
+
+### Step 3: Dashboard Without Root CA
+
+After setting your password, you arrive at the main dashboard (`/certificates`). Because no Root Certificate exists yet, the system displays an alert indicating that a Root Certificate is missing, and all certificate creation or CSR signing actions are disabled until a Root CA is established.
+
+![Dashboard Without Root CA](https://raw.githubusercontent.com/cbrosius/homelab_cert_manager/main/static/screenshots/03_dashboard_no_root_ca_dark.png)
+
+Click **Create Root Certificate** to launch the Root CA generation wizard.
+
+---
+
+### Step 4: Generating the Root CA Certificate
+
+On the Root CA creation screen, fill in your organizational identity or click **Prefill Form** for standard homelab values:
+- **Common Name:** e.g. `HomeLab Root CA`
+- **Organization & Unit:** e.g. `my HomeLab`, `private`
+- **Location & Country:** e.g. `HomeCity`, `HomeState`, `DE`
+- **Validity:** Default 30-year validity for Root CAs to prevent frequent re-distribution.
+
+The system generates a cryptographic **4096-bit RSA** key pair stored securely in `./data/root-cert/`.
+
+![Generate Root Certificate Form](https://raw.githubusercontent.com/cbrosius/homelab_cert_manager/main/static/screenshots/04_generate_root_ca_dark.png)
+
+Click **Create Root Certificate** to generate the CA.
+
+---
+
+### Step 5: Dashboard with Active Root CA
+
+Once generated, the dashboard immediately updates to display your active Root Certificate card:
+- **Common Name & Issuer:** `CN=HomeLab Root CA`
+- **Validity Period:** Displaying creation and expiration timestamps.
+- **Download Action:** Allows downloading `HomeLab_Root_CA.pem` to distribute to client devices.
+
+![Dashboard with Active Root CA](https://raw.githubusercontent.com/cbrosius/homelab_cert_manager/main/static/screenshots/05_dashboard_root_ca_created_dark.png)
+
+---
+
+### Step 6: Generating the Certificate Manager's Service Certificate
+
+By default, HomeLab Cert Manager boots with a temporary self-signed certificate. Now that your Root CA exists, recreate the Certificate Manager's own TLS certificate signed by your new Root CA so that accessing the web UI itself is fully trusted!
+
+1. Go to **Settings** (`/settings#server-cert`).
+2. Under **Server Certificate**, specify all hostnames and IP addresses used to reach your certificate manager (e.g. `certmanager.homelab.local`, `192.168.1.50`).
+3. Click **Save & Recreate Certificate**.
+
+![Settings - Certificate Manager HTTPS Certificate](https://raw.githubusercontent.com/cbrosius/homelab_cert_manager/main/static/screenshots/06_settings_server_cert_dark.png)
+
+The system automatically creates a 4096-bit leaf certificate signed by your Root CA and reloads the TLS listener seamlessly without service disruption.
+
+---
+
+### Step 7: Dashboard with Recreated Server Certificate
+
+Returning to the dashboard now shows both:
+1. The **Root CA Card**
+2. The **Certificate Manager Service Certificate Card** (with Subject Alternative Names and status `Valid`)
+
+![Dashboard with Root CA and Recreated Server Certificate](https://raw.githubusercontent.com/cbrosius/homelab_cert_manager/main/static/screenshots/07_dashboard_server_cert_recreated_dark.png)
+
+---
+
+## 2. Installing & Trusting the Root CA on Clients
+
 
 ### Windows 10 & 11
 
@@ -117,4 +194,4 @@ Most modern browsers (Chrome, Edge, Safari, Brave) use the operating system's tr
 
 Once imported, visit any service with a certificate issued by HomeLab Cert Manager. The browser address bar should now display a secure lock icon without any warnings:
 
-![Secure Lock](https://raw.githubusercontent.com/cbrosius/homelab_cert_manager/main/static/screenshots/dashboard_dark.png)
+![Verified Dashboard with Certificates and Root CA](https://raw.githubusercontent.com/cbrosius/homelab_cert_manager/main/static/screenshots/10_dashboard_with_certificates_dark.png)
