@@ -41,7 +41,7 @@ docker run -d \
 The service is available at `https://<YOUR-SERVER-IP>:8443`.
 
 > [!NOTE]
-> On first access, log in using `admin` / `admin`. You will immediately be prompted to configure a strong personal administrator password.
+> On first access, log in using default-password `admin`. You will immediately be prompted to configure a strong personal administrator password.
 
 ---
 
