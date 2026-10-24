@@ -9,10 +9,16 @@ Click your username in the top-right corner of the navigation bar and select **C
 Click the moon/sun icon in the top navigation bar. Your theme preference is automatically remembered across sessions in your browser.
 
 #### How does the Session Inactivity Timeout work?
-HomeLab Cert Manager monitors user interaction (mouse movement, clicks, keystrokes, scrolling). If no activity occurs within the configured timeout period (default: 2 minutes), your session is automatically terminated to protect administrative access. You can customize the timeout duration (1–30 minutes) under **Settings** > **Session Inactivity Timeout**.
+HomeLab Cert Manager monitors user interaction (mouse movement, clicks, keystrokes, scrolling). If no activity occurs within the configured timeout period (default: 2 minutes), your session is automatically terminated to protect administrative access. You can customize the timeout duration (1-30 minutes) under **Settings** > **Session Inactivity Timeout**.
 
 #### What happens if my OIDC provider is offline or inaccessible?
 You are never locked out. On the login screen (`/login`), click the discreet link labeled **"Sign in with local admin account"** to reveal the standard username/password login form. You can log in locally to troubleshoot, reconfigure OIDC, or renew certificates.
+
+#### Do I need an OIDC Client Secret for Pocket ID?
+**No.** HomeLab Cert Manager implements PKCE (RFC 7636) with SHA-256 (`S256`) code challenges. You can register HomeLab Cert Manager as a **Public Client** in Pocket ID, which requires no client secret at all. If you are using a provider that requires confidential clients (e.g. Keycloak or Authentik), you can still enter a client secret; it will be encrypted at rest using AES-256-GCM and masked in the web interface.
+
+#### What is PKCE and why does HomeLab Cert Manager use it?
+Proof Key for Code Exchange (PKCE, RFC 7636) is a security extension to the OAuth 2.0 authorization code flow. It dynamically creates a cryptographically random code verifier and computes its SHA-256 challenge (`S256`) for every login session. This prevents authorization code injection and interception attacks, and allows secure authentication with public clients like Pocket ID without needing static client secrets.
 
 ---
 

@@ -8,17 +8,17 @@ HomeLab Cert Manager is a secure, lightweight, and modern certificate authority 
 
 ---
 
-## 🌟 Key Highlights & Features
+## 🚀 Key Highlights & Features
 
 - **Internal Root Certificate Authority (CA):** Generate a dedicated 4096-bit RSA HomeLab Root CA with a single click.
 - **Service Certificate Generation:** Issue custom SSL/TLS certificates for Docker containers, NAS devices, hypervisors, and local web applications.
 - **External CSR Signing:** Sign Certificate Signing Requests (CSRs) for hardware appliances (Proxmox VE, TrueNAS, UniFi, pfSense, IPMI) where private keys never leave the source device.
-- **Pocket ID & OIDC Single Sign-On:** Modern authentication featuring Passkey and SSO support with automatic Root CA trust for internal identity providers and an emergency local admin fallback.
+- **Pocket ID & OIDC Single Sign-On:** Modern authentication featuring Passkey and SSO support, **PKCE (RFC 7636, S256)** support for Pocket ID public clients (making client secrets optional), AES-256-GCM secret encryption at rest, automatic Root CA trust for internal identity providers, and an emergency local admin fallback.
 - **PKCS#12 (.pfx) & PEM Exports:** Export full certificate bundles, individual certificates, private keys, or Windows-compatible `.pfx` containers.
 - **Security Hardened by Default:**
   - 4096-bit RSA keys and 128-bit random serial numbers
   - Strict file permissions (`0600` for keys/settings, `0700` for CA)
-  - Configurable session inactivity timeout (1–30 min) with live countdown badge
+  - Configurable session inactivity timeout (1-30 min) with live countdown badge
   - Brute-force rate limiting (5 attempts → 5 min lockout)
   - CSRF protection and modern security headers (HSTS, CSP, X-Frame-Options)
   - Unprivileged container execution (`appuser`, UID 10001) with automatic permission migration
@@ -26,7 +26,7 @@ HomeLab Cert Manager is a secure, lightweight, and modern certificate authority 
 
 ---
 
-## 🚀 Quick Start
+## ⚡ Quick Start
 
 ### Running with Docker
 
@@ -57,13 +57,13 @@ Browse the dedicated wiki guides for detailed instructions and configurations:
 | **[Root CA & Client Trust](Root-CA-and-Client-Trust)** | Generating your Root CA and importing it into Windows, Linux, macOS, iOS, Android, and browsers. |
 | **[Configuration Guide](Configuration)** | Tabbed settings, server certificates, session timeout slider, certificate defaults, and password management. |
 | **[External CSR Signing](CSR-Signing)** | Sign external CSRs from Proxmox, TrueNAS, pfSense, switches, and hardware appliances while keeping private keys safe. |
-| **[OIDC & Pocket ID SSO](OIDC-and-Pocket-ID)** | Configure Single Sign-On and Passkeys via Pocket ID or any OIDC identity provider, with auto-trust and emergency recovery. |
+| **[OIDC & Pocket ID SSO](OIDC-and-Pocket-ID)** | Configure Single Sign-On and Passkeys via Pocket ID or any OIDC provider, with PKCE (S256), auto-trust, and emergency recovery. |
 | **[Security & Architecture](Security)** | Details on 4096-bit RSA cryptography, rate limiting, file permissions, HTTP security headers, and CSRF protection. |
 | **[Frequently Asked Questions (FAQ)](FAQ)** | Common questions, troubleshooting tips, and best practices. |
 
 ---
 
-## 🤝 Project Links
+## 🔗 Project Links
 
 - **Main GitHub Repository:** [cbrosius/homelab_cert_manager](https://github.com/cbrosius/homelab_cert_manager)
 - **Issue Tracker & Feature Requests:** [GitHub Issues](https://github.com/cbrosius/homelab_cert_manager/issues)

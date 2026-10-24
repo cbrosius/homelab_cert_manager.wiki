@@ -30,6 +30,13 @@ HomeLab Cert Manager is designed with a defense-in-depth approach to secure your
 - Hashed using **bcrypt** with a secure cost factor.
 - Enforces an immediate mandatory password change when logging in with initial credentials.
 
+### OpenID Connect (OIDC) & PKCE Protections
+- **PKCE (Proof Key for Code Exchange, RFC 7636):** Enforced with the `S256` (SHA-256) challenge method across all OIDC authorization code flows. Eliminates code interception and injection vulnerabilities.
+- **Ephemeral Verifier Cookies:** The PKCE code verifier is kept in a temporary (10-minute) `HttpOnly`, `SameSite=Lax` cookie and is immediately deleted upon token exchange completion.
+- **Client Secret Encryption at Rest:** For confidential clients, OIDC client secrets are encrypted using AES-256-GCM before being stored in `data/settings.json`.
+- **Client Secret Masking:** In the web UI, client secrets are masked (displaying only the first 4 characters followed by bullets, e.g. `LRnX••••••••`) to prevent shoulder surfing.
+- **Public Client Compatibility:** Full support for Pocket ID public clients, allowing deployments to operate without client secrets entirely.
+
 ---
 
 ## 3. Web Application Protections

@@ -34,8 +34,11 @@ Set default attributes automatically populated whenever you create a new leaf ce
 Configure Single Sign-On and Passkey authentication:
 - **OIDC Toggle:** Turn OIDC authentication on or off in real-time.
 - **OIDC Issuer URL:** Your provider's base endpoint (e.g. `https://pocket-id.homelab.local`).
-- **Client ID & Client Secret:** OIDC credentials. Click the eye icon to unmask and verify the secret.
-- **Redirect URL:** Optional callback override.
+- **Client ID:** Registered OIDC client ID (e.g. `homelab-cert-manager`).
+- **Client Secret (Optional for Public Clients / PKCE):** OIDC client secret.
+  - **Optional for Public Clients:** Can be left empty when using Pocket ID configured as a Public Client with PKCE (`S256`).
+  - **Encrypted & Masked:** If entered for confidential clients, secrets are encrypted at rest using AES-256-GCM and masked (e.g. `LRnX••••••••`) in the UI. Click the eye icon to unmask and verify.
+- **Redirect URL (Optional):** Explicit callback URL override if running behind a complex reverse proxy.
 
 ![OIDC Authentication Settings](https://raw.githubusercontent.com/cbrosius/homelab_cert_manager/main/static/screenshots/12_settings_oidc_auth_dark.png)
 
