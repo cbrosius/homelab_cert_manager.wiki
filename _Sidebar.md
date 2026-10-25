@@ -6,8 +6,9 @@
 
 ### Getting Started
 - **[Installation & Deployment](Installation-and-Deployment)**
-- **[Configuration Guide](Configuration)**
-- **[Root CA & Client Trust](Root-CA-and-Client-Trust)**
+- **[Settings Reference](Settings)**
+- **[Root CA & Client Trust](Root-Certificate)**
+- **[Service Certificates](Certificates)**
 
 ---
 
